@@ -1,11 +1,11 @@
 {
-  "name": "Project App",
-  "short_name": "Project App",
+  "name": "DanceMate",
+  "short_name": "DanceMate",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#0175C2",
   "theme_color": "#0175C2",
-  "description": "Project App",
+  "description": "DanceMate",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": [

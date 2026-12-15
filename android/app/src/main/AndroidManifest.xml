@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Fonts are downloaded the first time the app runs. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="Project App"
+        android:label="DanceMate"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

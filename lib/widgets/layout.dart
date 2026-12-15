@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import 'match_height.dart';
 
 /// A scrolling tab page with standard margins that clears the bottom bar.
 class ScreenList extends StatelessWidget {
@@ -75,7 +76,7 @@ class AdaptiveGrid extends StatelessWidget {
           spacing: _spacing,
           children: [
             for (var start = 0; start < children.length; start += columns)
-              IntrinsicHeight(
+              MatchHeight(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: _spacing,

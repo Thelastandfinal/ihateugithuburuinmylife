@@ -88,7 +88,7 @@ class _PathRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final done = lesson.status == LessonStatus.done;
-    return IntrinsicHeight(
+    return MatchHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

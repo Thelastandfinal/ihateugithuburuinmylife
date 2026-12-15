@@ -80,6 +80,19 @@ void main() {
     });
   }
 
+  // Text wraps at different points on each width, so check a range of them.
+  testWidgets('every tab fits phones from 320 to 500 wide', (tester) async {
+    await _pumpApp(tester);
+    for (final tab in _tabs.keys) {
+      await tester.tap(_tab(tab));
+      for (var width = 320.0; width <= 500; width += 2) {
+        tester.view.physicalSize = Size(width, 740);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: '$tab at $width');
+      }
+    }
+  });
+
   testWidgets('every tab meets the accessibility baseline', (tester) async {
     final semantics = tester.ensureSemantics();
     // Tall enough to lay out each whole screen without scrolling.

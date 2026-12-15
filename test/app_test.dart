@@ -1,9 +1,9 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:project_app/app.dart';
 import 'package:project_app/theme/app_theme.dart';
 import 'package:project_app/widgets/widgets.dart';
+
+import 'helpers.dart';
 
 /// Each tab with text that only its screen shows.
 const _tabs = {
@@ -14,36 +14,18 @@ const _tabs = {
   'Me': 'Since you started',
 };
 
-Future<void> _pumpApp(
-  WidgetTester tester, {
-  Size size = const Size(360, 740),
-  double textScale = 1,
-}) async {
-  tester.view
-    ..physicalSize = size
-    ..devicePixelRatio = 1;
-  tester.platformDispatcher.textScaleFactorTestValue = textScale;
-  addTearDown(tester.view.reset);
-  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-  await tester.pumpWidget(
-    ProviderScope(child: DanceMateApp(theme: AppTheme.build())),
-  );
-  await tester.pumpAndSettle();
-}
-
-/// The label in the bottom bar, which is drawn after the screen.
-Finder _tab(String label) => find.text(label).last;
-
 void main() {
+  setUp(() => resetStorage(standingProfile));
+
   testWidgets('opens on Home', (tester) async {
-    await _pumpApp(tester);
+    await launchApp(tester);
     expect(find.text(_tabs['Home']!), findsOneWidget);
   });
 
   testWidgets('every tab opens its own screen', (tester) async {
-    await _pumpApp(tester);
+    await launchApp(tester);
     for (final MapEntry(key: tab, value: content) in _tabs.entries) {
-      await tester.tap(_tab(tab));
+      await tester.tap(tabLabel(tab));
       await tester.pumpAndSettle();
       expect(find.text(content), findsOneWidget, reason: tab);
       for (final other in _tabs.values.where((text) => text != content)) {
@@ -53,14 +35,14 @@ void main() {
   });
 
   testWidgets('Start on Home opens the Dance tab', (tester) async {
-    await _pumpApp(tester);
+    await launchApp(tester);
     await tester.tap(find.text('Start · 12 min'));
     await tester.pumpAndSettle();
     expect(find.text(_tabs['Dance']!), findsOneWidget);
   });
 
   testWidgets('unfinished actions say they are coming soon', (tester) async {
-    await _pumpApp(tester);
+    await launchApp(tester);
     await tester.tap(find.text('Alerts'));
     await tester.pump();
     expect(find.text('Coming soon: alerts'), findsOneWidget);
@@ -71,9 +53,9 @@ void main() {
     testWidgets('every tab fits a small phone at ${scale}x text', (
       tester,
     ) async {
-      await _pumpApp(tester, size: const Size(320, 640), textScale: scale);
+      await launchApp(tester, size: const Size(320, 640), textScale: scale);
       for (final tab in _tabs.keys) {
-        await tester.tap(_tab(tab));
+        await tester.tap(tabLabel(tab));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull, reason: tab);
       }
@@ -82,9 +64,9 @@ void main() {
 
   // Text wraps at different points on each width, so check a range of them.
   testWidgets('every tab fits phones from 320 to 500 wide', (tester) async {
-    await _pumpApp(tester);
+    await launchApp(tester);
     for (final tab in _tabs.keys) {
-      await tester.tap(_tab(tab));
+      await tester.tap(tabLabel(tab));
       for (var width = 320.0; width <= 500; width += 2) {
         tester.view.physicalSize = Size(width, 740);
         await tester.pumpAndSettle();
@@ -96,9 +78,9 @@ void main() {
   testWidgets('every tab meets the accessibility baseline', (tester) async {
     final semantics = tester.ensureSemantics();
     // Tall enough to lay out each whole screen without scrolling.
-    await _pumpApp(tester, size: const Size(390, 2400));
+    await launchApp(tester, size: const Size(390, 2400));
     for (final tab in _tabs.keys) {
-      await tester.tap(_tab(tab));
+      await tester.tap(tabLabel(tab));
       await tester.pumpAndSettle();
       await expectLater(
         tester,

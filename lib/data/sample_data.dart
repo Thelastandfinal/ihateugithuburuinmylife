@@ -26,14 +26,6 @@ class Lesson {
   final int stars;
 }
 
-class Recommendation {
-  const Recommendation(this.title, this.reason, this.minutes);
-
-  final String title;
-  final String reason;
-  final int minutes;
-}
-
 class DancePartner {
   const DancePartner(this.name, this.age, this.lesson, this.distance);
 
@@ -60,10 +52,6 @@ class SampleData {
   int get daysDanced => 4;
   int get daysGoal => 5;
   int get stepScore => 88;
-  List<Recommendation> get madeForYou => const [
-    Recommendation('Seated sway', 'Easy on sore knees', 8),
-    Recommendation('Soft hands', 'Gentle for stiff hands', 10),
-  ];
 
   // Learn
   String get levelTitle => 'The box step';

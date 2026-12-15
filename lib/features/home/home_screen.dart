@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/comfort_profile.dart';
+import '../../data/recommendations.dart';
 import '../../data/sample_data.dart';
 import '../../router.dart';
 import '../../theme/app_theme.dart';
@@ -47,7 +49,7 @@ class HomeScreen extends ConsumerWidget {
             ),
           ],
         ),
-        _TodayCard(data: data),
+        _TodayCard(data: data, profile: ref.watch(comfortProfileProvider)),
         _MateSaysCard(message: data.mateSays),
         AdaptiveGrid(
           minItemWidth: 98,
@@ -67,16 +69,18 @@ class HomeScreen extends ConsumerWidget {
           ],
         ),
         const SectionHeader('Made for your body'),
-        for (final item in data.madeForYou) _RecommendationCard(item: item),
+        for (final item in ref.watch(recommendationsProvider))
+          _RecommendationCard(item: item),
       ],
     );
   }
 }
 
 class _TodayCard extends StatelessWidget {
-  const _TodayCard({required this.data});
+  const _TodayCard({required this.data, required this.profile});
 
   final SampleData data;
+  final ComfortProfile? profile;
 
   @override
   Widget build(BuildContext context) {
@@ -91,12 +95,19 @@ class _TodayCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Wrap(
+            Wrap(
               spacing: 8,
               runSpacing: 8,
               children: [
-                AppChip.onDark('Today', icon: Icons.calendar_today_rounded),
-                AppChip.onDark('Knee-friendly', dotColor: AppColors.mint),
+                const AppChip.onDark(
+                  'Today',
+                  icon: Icons.calendar_today_rounded,
+                ),
+                if (profile case final profile?)
+                  AppChip.onDark(
+                    profile.position.label,
+                    dotColor: AppColors.mint,
+                  ),
               ],
             ),
             const SizedBox(height: 56),

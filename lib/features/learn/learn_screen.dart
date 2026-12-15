@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/comfort_profile.dart';
 import '../../data/sample_data.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/widgets.dart';
@@ -13,6 +14,7 @@ class LearnScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final data = ref.watch(sampleDataProvider);
     final text = Theme.of(context).textTheme;
+    final position = ref.watch(comfortProfileProvider)?.position;
     void filterSoon() => showComingSoon(context, 'lesson filters');
 
     return ScreenList(
@@ -47,8 +49,17 @@ class LearnScreen extends ConsumerWidget {
           spacing: 10,
           runSpacing: 10,
           children: [
-            AppChip('Standing', selected: true, onTap: filterSoon),
-            AppChip('Seated', icon: Icons.chair_rounded, onTap: filterSoon),
+            AppChip(
+              'Standing',
+              selected: position == DancePosition.standing,
+              onTap: filterSoon,
+            ),
+            AppChip(
+              'Seated',
+              icon: Icons.chair_rounded,
+              selected: position == DancePosition.seated,
+              onTap: filterSoon,
+            ),
             AppChip(
               'With partner',
               icon: Icons.people_rounded,

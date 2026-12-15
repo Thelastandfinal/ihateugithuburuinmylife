@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/sample_data.dart';
+import '../../router.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/widgets.dart';
 
@@ -90,6 +92,11 @@ class MeScreen extends ConsumerWidget {
               ),
             ],
           ),
+        ),
+        SecondaryButton(
+          label: 'Change comfort profile',
+          icon: Icons.tune_rounded,
+          onPressed: () => context.push(Routes.comfortProfile),
         ),
         SecondaryButton(
           label: 'Settings',
